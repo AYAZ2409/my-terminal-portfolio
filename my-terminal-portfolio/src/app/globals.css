@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #000;
+}
+
+/* ── Terminal cursor blink ───────────────────────────────────────────────── */
+@keyframes terminal-cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: terminal-cursor-blink 1s step-end infinite;
+  line-height: inherit;
+}
+
+/* ── Terminal phosphor glow ──────────────────────────────────────────────── */
+.terminal-glow {
+  filter: drop-shadow(0 0 5px rgba(74, 222, 128, 0.18))
+          drop-shadow(0 0 12px rgba(74, 222, 128, 0.07));
+}
